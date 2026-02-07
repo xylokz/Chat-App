@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            background: #0e0e0e;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        input{
+            background: transparent;
+            border: 1px solid rgb(140, 140, 140);
+            color: white;
+            padding: 4px;
+            border-radius: 5px;
+        }
+
+        button{
+            background: rgb(44, 44, 225);
+            border: none;
+            padding: 4px;
+            border-radius: 5px;
+            color: white;
+        }
+
+        #a1{
+            text-decoration: none;
+            font-size: 14px;
+            margin-top: 50px;
+            display: inline-block;
+        }
+        #a2{
+            text-decoration: none;
+            font-size: 16px;
+           position: relative;
+           bottom: 30px;
+            margin-left: -150px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <form action="/register" method="post">
+        <h2>Create User</h2>
+        <input type="text" placeholder="Username" name="username" >
+        <input type="email" placeholder="Email" name="email" >
+        <input type="password" placeholder="Password" name="password" >
+        <button>Create User</button>
+    </form>
+
+    <a id="a1" href="/deleteUser">Delete Account Information</a>
+    <a id="a2" href="/login">Login</a>
+</body>
+</html>

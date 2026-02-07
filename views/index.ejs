@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socket.io</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background: #1e1e1e;
+            color: white;
+        }
+
+        input{
+            padding:5px;
+            padding-right: 25px;
+            padding-left: 10px;
+            background: transparent;
+            border: 2px solid grey;
+            border-radius: 7px;
+            font-size: 20px;
+            color: white;
+        }
+
+        button{
+            background: rgb(28, 89, 255);
+            color: white;
+            padding: 7px 15px;
+            border: none;
+            border-radius: 7px;
+            font-size: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <ul id="messages"></ul>
+
+    <form id="form">
+        <h1>Chat App (Basic)</h1>
+        <h2><% if (user) { %>
+        <h2 id="name"><%= user.username %> (You)</h2>
+    <% } else { %>
+        <h2>Guest</h2>
+    <% } %></h2>
+        <input id="input-box" type="text" placeholder="Whats on your mind?" autocomplete="off">
+        <button>Send</button>
+    </form>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io()
+        const USERNAME = "<%= user.username %>"
+
+        const form = document.getElementById("form")
+        const input = document.getElementById("input-box")
+
+        form.addEventListener("submit", e =>{
+            e.preventDefault();
+
+            if(input.value){
+                socket.emit("chat message", {
+                    text: input.value,
+                    username: USERNAME
+                });
+                input.value = "";
+            }
+            
+        })
+
+        socket.on("chat message", (data) =>{
+            const item = document.createElement("li")
+            item.textContent = `${data.username} : ${data.text}`;
+
+            document.getElementById("messages").appendChild(item)
+        } )
+    </script>
+    
+</body>
+</html>
